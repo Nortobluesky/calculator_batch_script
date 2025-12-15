@@ -1,0 +1,71 @@
+@echo off
+:start
+echo Please select a number and press enter
+echo 1 for Addition
+echo 2 for Subtraction
+echo 3 for Multiplication
+echo 4 for Division
+echo 5 to Quit
+set/p type=
+if %type%==1 goto a
+if %type%==2 goto b
+if %type%==3 goto c
+if %type%==4 goto d
+if %type%==5 goto e
+
+:a
+echo Addition
+echo Please give the 1st number and press enter
+set /p num1=
+echo Please give the 2nd number and press enter
+set /p num2=
+echo %num1%+%num2% Equals ... 
+pause
+set /a Answer=%num1%+%num2%
+echo %Answer%
+pause
+goto start
+
+:b
+echo Subtraction
+echo Please give the 1st number and press enter
+set /p num1=
+echo Please give the number you want to take away and press enter
+set /p num2=
+echo %num1%-%num2%Equals ...
+pause
+set /a Answer=%num1%-%num2%
+echo %Answer%
+pause
+goto start 
+
+:c
+echo Multiplication
+echo Please give the 1st number and press enter
+set /p num1=
+echo Please give the number to multiply by and press enter
+set /p num2=
+echo %num1%*%num2%Equals ... 
+pause
+set /a Answer=%num1%*%num2%
+echo %Answer%
+pause
+goto start
+
+:d
+echo Division
+echo Please give the start number and press enter
+set /p num1=
+echo Please give the number to divide by and press enter
+set /p num2=
+echo %num1%/%num2%Equals ... 
+pause
+set /a Answer=%num1%/%num2%
+set /a Remaindera=%Answer%*%num2%
+set /a Remainder=%num1%-%Remaindera%
+echo %Answer% Remainder%Remainder%
+pause
+goto start
+
+:e
+echo. Goodbye
